@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KidsKeeper</string>
+    <string name="accessibility_service_description">KidsKeeper needs Accessibility permission to detect when Samsung Kids is closed and reopen it automatically until the timer ends. This allows the child to freely use apps inside Samsung Kids.</string>
+    <string name="device_admin_description">KidsKeeper uses Device Admin to make itself harder to uninstall while the parental lock is active.</string>
+</resources>
