@@ -10,6 +10,10 @@ jobs:
     name: Build Debug APK
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: KidsKeeper
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -26,14 +30,14 @@ jobs:
           packages: platform-tools platforms;android-34 build-tools;34.0.0
 
       - name: Build with Gradle
+        working-directory: KidsKeeper
         run: |
-          chmod +x gradlew || true
-          ./gradlew assembleDebug --no-daemon || gradle assembleDebug --no-daemon
+          gradle assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: KidsKeeper-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: KidsKeeper/app/build/outputs/apk/debug/*.apk
           retention-days: 14
           if-no-files-found: warn
